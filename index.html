@@ -2,47 +2,104 @@
 <html>
 <head>
 <title>Bluetooth Robot Controller</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <style>
-button{
-width:100px;
-height:60px;
-margin:5px;
-font-size:18px;
+
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:#e6e6e6;
+font-family:Arial;
 }
+
+.controller{
+display:flex;
+flex-direction:column;
+align-items:center;
+gap:15px;
+padding:20px;
+background:white;
+border-radius:12px;
+box-shadow:0 5px 20px rgba(0,0,0,0.15);
+}
+
+button{
+width:110px;
+height:60px;
+font-size:18px;
+border-radius:8px;
+border:1px solid #888;
+background:#f5f5f5;
+cursor:pointer;
+}
+
+button:hover{
+background:#dcdcdc;
+}
+
+.row{
+display:flex;
+justify-content:center;
+gap:15px;
+}
+
+/* Mobile optimization */
+@media (max-width:600px){
+
+button{
+width:90px;
+height:55px;
+font-size:16px;
+}
+
+.controller{
+padding:15px;
+}
+
+}
+
 </style>
 </head>
 
 <body>
 
-<h2>Bluetooth Robot Controller</h2>
+<div class="controller">
 
 <button onclick="connect()">Connect</button>
 
-<br><br>
-
+<div class="row">
 <button onclick="send('F')">Forward</button>
-<br>
+</div>
 
+<div class="row">
 <button onclick="send('L')">Left</button>
 <button onclick="send('S')">Stop</button>
 <button onclick="send('R')">Right</button>
+</div>
 
-<br>
-
+<div class="row">
 <button onclick="send('B')">Back</button>
+</div>
 
-<br><br>
-
+<div class="row">
 <button onclick="send('W')">Front LED</button>
 <button onclick="send('U')">Back LED</button>
 <button onclick="send('V')">Horn</button>
+</div>
+
+</div>
 
 <script>
 
 let device;
 let characteristic;
 
-async function connect() {
+async function connect(){
 
 device = await navigator.bluetooth.requestDevice({
 acceptAllDevices:true,
