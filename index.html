@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Bluetooth Robot Controller</title>
+<style>
+button{
+width:100px;
+height:60px;
+margin:5px;
+font-size:18px;
+}
+</style>
+</head>
+
+<body>
+
+<h2>Bluetooth Robot Controller</h2>
+
+<button onclick="connect()">Connect</button>
+
+<br><br>
+
+<button onclick="send('F')">Forward</button>
+<br>
+
+<button onclick="send('L')">Left</button>
+<button onclick="send('S')">Stop</button>
+<button onclick="send('R')">Right</button>
+
+<br>
+
+<button onclick="send('B')">Back</button>
+
+<br><br>
+
+<button onclick="send('W')">Front LED</button>
+<button onclick="send('U')">Back LED</button>
+<button onclick="send('V')">Horn</button>
+
+<script>
+
+let device;
+let characteristic;
+
+async function connect() {
+
+device = await navigator.bluetooth.requestDevice({
+acceptAllDevices:true,
+optionalServices:['00001101-0000-1000-8000-00805f9b34fb']
+});
+
+const server = await device.gatt.connect();
+
+const service = await server.getPrimaryService(
+'00001101-0000-1000-8000-00805f9b34fb'
+);
+
+characteristic = await service.getCharacteristic(
+'00001101-0000-1000-8000-00805f9b34fb'
+);
+
+}
+
+function send(cmd){
+
+if(!characteristic) return;
+
+let encoder = new TextEncoder();
+characteristic.writeValue(encoder.encode(cmd));
+
+}
+
+</script>
+
+</body>
+</html>
